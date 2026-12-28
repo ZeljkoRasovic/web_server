@@ -62,7 +62,6 @@ listening on port 8080
 
    ```bash
    curl http://localhost:8080/
-   curl http://localhost:8080/index.html
    ```
 
    Or visit `http://localhost:8080` in a browser.
