@@ -1,13 +1,13 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-#include <fcntl.h>
-#include <sys/stat.h>
-#include <sys/socket.h>
-#include <netinet/in.h>
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include<unistd.h>
+#include<fcntl.h>
+#include<sys/stat.h>
+#include<sys/socket.h>
+#include<netinet/in.h>
 
-static int write_all(int file_descriptor,const char* buffer,size_t len);
+int write_all(int file_descriptor,char* buffer,size_t len);
 char* content_type(char* file_name);
 
 int main(void)
@@ -100,7 +100,7 @@ int main(void)
 
   if(relative[0] == '/')
   {
-   char* response="HTTP/1.0 404 Not Found\r\nContent-Type:text/html\r\nConnection: close\r\n\r\n<h1>404 Eror</h1>\n";
+   char* response="HTTP/1.0 404 Not Found\r\nContent-Type:text/html\r\nConnection:close\r\n\r\n<h1>404 Eror</h1>\n";
    write(client,response,strlen(response));
    close(client);
    continue;
@@ -114,14 +114,14 @@ int main(void)
 
   if(stat(file_name,&info) < 0 || !S_ISREG(info.st_mode) || (file=open(file_name,O_RDONLY)) < 0)
   {
-   char* response="HTTP/1.0 404 Not Found\r\nContent-Type:text/html\r\nConnection: close\r\n\r\n<h1>404 Eror</h1>\n";
+   char* response="HTTP/1.0 404 Not Found\r\nContent-Type:text/html\r\nConnection:close\r\n\r\n<h1>404 Eror</h1>\n";
    write(client,response,strlen(response));
    close(client);
    continue;
   }
 
   char header[256];
-  int length=snprintf(header,sizeof(header),"HTTP/1.0 200 OK\r\nContent-Type:%s\r\nContent-Length:%ld\r\nConnection: close\r\n\r\n",content_type(file_name),(long)info.st_size);
+  int length=snprintf(header,sizeof(header),"HTTP/1.0 200 OK\r\nContent-Type:%s\r\nContent-Length:%ld\r\nConnection:close\r\n\r\n",content_type(file_name),(long)info.st_size);
   write_all(client,header,(size_t)length);
 
   char buffer[4096];
@@ -129,9 +129,11 @@ int main(void)
 
   while((count=read(file,buffer,sizeof(buffer))) > 0)
   {
-   if(write_all(client,buffer,(size_t)count) < 0) break;
+   if(write_all(client,buffer,(size_t)count) < 0)
+   {
+    break;
+   }
   }
-
   close(file);
   close(client);
  }
@@ -139,7 +141,7 @@ int main(void)
  return 0;
 }
 
-static int write_all(int file_descriptor,const char* buffer,size_t len)
+int write_all(int file_descriptor,char* buffer,size_t len)
 {
  while(len > 0)
  {
