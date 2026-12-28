@@ -20,7 +20,7 @@ No external libraries, just the standard POSIX socket API.
 
 ## Prerequisites
 
-- A POSIX compatible system (Linux,macOS,OpenBSD,FreeBSD)
+- A POSIX compatible system (Linux, macOS, OpenBSD, FreeBSD)
 - A C compiler (`gcc` or `clang`)
 
 ---
