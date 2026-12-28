@@ -66,10 +66,10 @@ listening on port 8080
 2. Open a browser or use `curl`:
 
 ```bash
-curl http://localhost:8080/
+curl http://localhost:8080/index.html
 ```
 
-Or visit `http://localhost:8080` in a browser.
+Or visit `http://localhost:8080/index.html` in a browser.
 
 3. The server logs each request method and path to stdout:
 
