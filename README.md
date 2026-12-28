@@ -31,6 +31,11 @@ No external libraries, just the standard POSIX socket API.
 
 ```bash
 git clone https://github.com/ZeljkoRasovic/web_server.git
+```
+
+### 2. Enter the directory
+
+```bash
 cd web_server
 ```
 
@@ -60,11 +65,11 @@ listening on port 8080
 
 2. Open a browser or use `curl`:
 
-   ```bash
-   curl http://localhost:8080/
-   ```
+```bash
+curl http://localhost:8080/
+```
 
-   Or visit `http://localhost:8080` in a browser.
+Or visit `http://localhost:8080` in a browser.
 
 3. The server logs each request method and path to stdout:
 
