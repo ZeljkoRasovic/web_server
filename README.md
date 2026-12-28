@@ -48,7 +48,7 @@ gcc -Wall -Wextra -O2 -o web_server web_server.c
 ### 4. Run
 
 ```bash
-./server
+./web_server
 ```
 
 You should see:
