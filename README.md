@@ -14,7 +14,7 @@ No external libraries, just the standard POSIX socket API.
 - Serves `index.html` by default when requesting `/`
 - Graceful handling of partial reads/writes (`write_all`)
 - `SO_REUSEADDR` enabled so the port can be rebound quickly after a restart
-- Rejects non-regular files (directories, devices, etc.) with `404`
+- Rejects non regular files (directories, devices, etc.) with `404`
 
 ---
 
@@ -73,11 +73,11 @@ Or visit `http://localhost:8080/index.html` in a browser.
 
 3. The server logs each request method and path to stdout:
 
-   ```
-   client file descriptor 4
-   Method: GET
-   Path: /index.html
-   ```
+```
+client file descriptor 4
+Method: GET
+Path: /index.html
+```
 
 4. Stop the server with `Ctrl+C`.
 
@@ -90,9 +90,9 @@ Before exposing it beyond `localhost`, consider:
 
 - **No TLS** - traffic is plaintext HTTP.
 - **No request size limits beyond the 4 KB buffer** - a malicious client sending a longer request will have it truncated (which is safe, but not graceful).
-- **No timeouts** - a slow client blocks the entire server because the accept loop is single-threaded.
+- **No timeouts** - a slow client blocks the entire server because the accept loop is single threaded.
 - **No concurrency** - one request is handled at a time. Use `fork`, threads, or `select`/`poll` for real workloads.
-- **Path checks are string-based** - `strstr(path,"..")` blocks traversal, but a more robust approach would resolve the real path with `realpath()` and verify it stays within a web root.
+- **Path checks are string based** - `strstr(path,"..")` blocks traversal, but a more robust approach would resolve the real path with `realpath()` and verify it stays within a web root.
 - **Only HTTP/1.0** - no keep-alive, chunked encoding, or pipelining.
 - **No access control** - anyone who can reach port `8080` can read any regular file in the server's working directory (and, due to relative path resolution, its subdirectories).
 
