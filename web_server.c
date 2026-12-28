@@ -80,17 +80,17 @@ int main(void)
 
   if(strstr(path,"..") != NULL)
   {
-   char* response="HTTP/1.0 404 Not Found\r\nContent-Type:text/html\r\nConnection: close\r\n\r\n<h1>404 Eror</h1>\n";
-   write(client,response,strlen(response));
+   char* response="HTTP/1.0 404 Not Found\r\nContent-Type:text/html\r\nConnection:close\r\n\r\n<h1>404 Eror</h1>\n";
+   write_all(client,response,strlen(response));
    close(client);
    continue;
   }
 
-  const char* relative=path;
+  char* relative=path;
 
   if(relative[0] == '/')
   {
-   relative++;
+   ++relative;
   }
 
   if(relative[0] == '\0')
@@ -101,7 +101,7 @@ int main(void)
   if(relative[0] == '/')
   {
    char* response="HTTP/1.0 404 Not Found\r\nContent-Type:text/html\r\nConnection:close\r\n\r\n<h1>404 Eror</h1>\n";
-   write(client,response,strlen(response));
+   write_all(client,response,strlen(response));
    close(client);
    continue;
   }
@@ -115,7 +115,7 @@ int main(void)
   if(stat(file_name,&info) < 0 || !S_ISREG(info.st_mode) || (file=open(file_name,O_RDONLY)) < 0)
   {
    char* response="HTTP/1.0 404 Not Found\r\nContent-Type:text/html\r\nConnection:close\r\n\r\n<h1>404 Eror</h1>\n";
-   write(client,response,strlen(response));
+   write_all(client,response,strlen(response));
    close(client);
    continue;
   }
